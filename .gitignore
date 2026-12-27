@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "smart-raksha-sarthi-web",
+  "private_key_id": "7538d94119103da679aa8e87436056d244f75bf9",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDSWRt3HOiTIDpi\nuNra7mZtMK5CP1dHBk7xSvSBWkyq3SV8U/MewgjoxxRWX6HluyYgx66U7iXId3YF\nvaZkAdsd3+qhI3d2he44B/LCyK9kPbQY390ShgOVqgMvlILAoZFzU1M7EJ/ZPzwc\nLpHsLXBRY24xtY4UaRlCYTK5E2zMm4Bfn8lj17Nxr/AHOjJntpzx9lQJNMWt/Qdx\nNoaGjEjsfE09sSFoXjH1aEeekpDzdpL9TQ0DoZQp6snCR/nTJU19oqs7o8Rz+lUM\nVO4q54Hv6VAsgu46ZFXyWgRpwPezfzYCb3rVA95HROf/6yYnGmWEw9t5RsvWsQR1\n8vyaz/VzAgMBAAECggEAV+9rdXSu387BycKYr5ypUi1fNA+xx13iQ6o/pBHhai6w\nPJUF1o5sVg/ftyocjuMZkeuYVudmATO7sbOyay2BcjBJMJsYloJv75mXCYoHFKNc\n9mcjztoahoc/9LSjoq8IlMs5SMBu6s2uLePkGfV29ndYOky5fFvhdOgYYdm2iqQW\nft5JHgvGKfiApOG0m0PUz0sKxtBNFy3941O82vbV8jFhEB84EBV5stnqIB+LRsE5\nTbjLOUZ8Xyj71H1b+iuNLq2DBPkXORrEjWU6ieYxsnQeVSIUQIAFAGU4QTpFwDs2\nWAJWeIg85yGa7ce3Iir8nY/gyu9jmwuy/IoDuILzcQKBgQD+qGZCV9oirM73FUfs\nWurnZZabJ923OiIWpb2ptBQxRjweKEpXO8jyd5yWweRwsX3Hxly+h4dR6xJFSGq6\nWJabYAJnRwqx5adPNo5evtPedRWn48XlFPZU0h1uP5YIp2/aRxtNnrfswmqj+6wD\nkwUvfZNA0eLvXj35Yct/D91cUQKBgQDTdOwdARiz9Lo6EF8gLxyi2stMTiUEGFJK\nMvk5E9LH1ovgaZeejJr8ud3dcQb+BgHbW1Kwb7l/F3svk9MWNgdiGNEYTQJSD2C/\nXv0KYw7Cml5wnYo74gi+jSIfihxd5z/+IuZX/WGCgn9zmzI+9jFgKf3IrdhT/myf\nqwyXbNg4gwKBgQDtKhJKWR0rS/tYO7aHFclNhdv0VfV0DizvIJ55bN+dYEbe4zEQ\n+vnTbrgj4yGIHpUAt+lp/Dh3f1C9u4rCT3y76XdzjcMVGMdvy2ReMqSIukxX1pZY\nGeSr7B9CrO9i0eUmyTBRYq7yTcIZRGrXzVV3/CBmrtIFkaRwG7b0d+b1cQKBgFuK\nK0jnF52X3SKTwcp5+qiZlRbEYYvjR4Rtiqxl44K1YzpUG9n8PoAXqm9ZpdBEI3ul\njidpRmE5dg+DrAbaftm9qo8dj1qc46IU6fAcL+CY2TdhS91enbB4AoSq0lroaDCJ\nRTRkMVlBSxFt5xOQmpFpvD6q25KI+tcoQjwvV28nAoGBAMJK0v/6UeXQ9M1EiXRK\n8j0Yc4n540gBQ1JOkO/Coajmdu/S+dZlNQlLNyh/itsxo9h8CUCWqOearRFZPyjG\n2iy3SyOhnijWVJZHa4tM2wggIQmFzBmIvRE7+YcxSekCX9UjNVD7unBg6Ixxpfw1\nh1ESeLZF+dGGLuq/jmvdF06t\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@smart-raksha-sarthi-web.iam.gserviceaccount.com",
+  "client_id": "103654206334721464494",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40smart-raksha-sarthi-web.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
