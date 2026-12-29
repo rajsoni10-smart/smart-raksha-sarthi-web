@@ -94,40 +94,67 @@
       document.getElementById("sessionBar").classList.toggle("hidden", !loggedIn);
     }
 
+    async function parseJsonSafe(res) {
+      const text = await res.text();
+      try {
+        return { data: JSON.parse(text), raw: text, isJson: true };
+      } catch {
+        return { data: null, raw: text, isJson: false };
+      }
+    }
+
     async function login() {
       const msg = document.getElementById("loginMsg");
       msg.textContent = "Signing in...";
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          role: document.getElementById("role").value,
-          identifier: document.getElementById("identifier").value.trim(),
-          pin: document.getElementById("pin").value.trim()
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        msg.textContent = data.error || "Login failed";
-        return;
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            role: document.getElementById("role").value,
+            identifier: document.getElementById("identifier").value.trim(),
+            pin: document.getElementById("pin").value.trim()
+          })
+        });
+        const { data, isJson } = await parseJsonSafe(res);
+        if (!res.ok) {
+          msg.textContent = (isJson && data && data.error) || `Login failed (HTTP ${res.status})`;
+          return;
+        }
+        if (!isJson || !data || !data.token) {
+          msg.textContent = "Invalid login response from server";
+          return;
+        }
+        localStorage.setItem(TOKEN_KEY, data.token);
+        msg.textContent = "";
+        syncUI();
+        loadDashboard();
+      } catch (err) {
+        msg.textContent = `Network error: ${err.message}`;
       }
-      localStorage.setItem(TOKEN_KEY, data.token);
-      msg.textContent = "";
-      syncUI();
-      loadDashboard();
     }
 
     async function loadDashboard() {
       const out = document.getElementById("dashOutput");
-      const res = await fetch("/api/dashboard", {
-        headers: { "Authorization": "Bearer " + getToken() }
-      });
-      if (res.status === 401) {
-        logout();
-        return;
+      out.textContent = "Loading...";
+      try {
+        const res = await fetch("/api/dashboard", {
+          headers: { "Authorization": "Bearer " + getToken() }
+        });
+        if (res.status === 401) {
+          logout();
+          return;
+        }
+        const { data, raw, isJson } = await parseJsonSafe(res);
+        if (!res.ok) {
+          const detail = (isJson && data && (data.error || data.message)) || raw.slice(0, 300);
+          out.textContent = `HTTP ${res.status} Error:\n${detail}`;
+          return;
+        }
+        out.textContent = isJson ? JSON.stringify(data, null, 2) : raw;
+      } catch (err) {
+        out.textContent = `Failed to load dashboard: ${err.message}`;
       }
-      const data = await res.json();
-      out.textContent = JSON.stringify(data, null, 2);
     }
 
     async function logout() {
