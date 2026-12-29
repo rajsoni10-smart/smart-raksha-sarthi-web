@@ -31,19 +31,42 @@ def login():
     data = request.get_json(silent=True) or {}
     role = (data.get("role") or "").strip().lower()
     pin = (data.get("pin") or "").strip()
-    student_uid = (data.get("student_uid") or "").strip().upper()
+    student_uid = (
+        data.get("student_uid") or data.get("identifier") or ""
+    ).strip().upper()
 
     admin_pin = os.getenv("ADMIN_PIN", "1234").strip()
     if role == "admin" and pin == admin_pin:
+        session.clear()
         session["role"] = "admin"
         session["must_change_pin"] = False
-        return jsonify({"ok": True, "role": "admin"}), 200
+        return jsonify({"ok": True, "role": "admin", "authenticated": True}), 200
 
     if role == "parent" and student_uid and pin:
+        session.clear()
         session["role"] = "parent"
         session["student_uid"] = student_uid
         session["must_change_pin"] = False
-        return jsonify({"ok": True, "role": "parent", "student_uid": student_uid}), 200
+        return jsonify({
+            "ok": True,
+            "role": "parent",
+            "student_uid": student_uid,
+            "authenticated": True,
+        }), 200
+
+    return jsonify({"error": "Invalid credentials"}), 401
+
+    if role == "parent" and student_uid and pin:
+        session.clear()
+        session["role"] = "parent"
+        session["student_uid"] = student_uid
+        session["must_change_pin"] = False
+        return jsonify({
+            "ok": True,
+            "role": "parent",
+            "student_uid": student_uid,
+            "authenticated": True,
+        }), 200
 
     return jsonify({"error": "Invalid credentials"}), 401
 
