@@ -56,20 +56,6 @@ def login():
 
     return jsonify({"error": "Invalid credentials"}), 401
 
-    if role == "parent" and student_uid and pin:
-        session.clear()
-        session["role"] = "parent"
-        session["student_uid"] = student_uid
-        session["must_change_pin"] = False
-        return jsonify({
-            "ok": True,
-            "role": "parent",
-            "student_uid": student_uid,
-            "authenticated": True,
-        }), 200
-
-    return jsonify({"error": "Invalid credentials"}), 401
-
 
 @auth_bp.post("/api/auth/logout")
 def logout():
