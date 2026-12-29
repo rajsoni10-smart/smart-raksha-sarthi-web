@@ -83,17 +83,6 @@
   </main>
 
   <script>
-    const TOKEN_KEY = "srs_token";
-
-    function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
-
-    function syncUI() {
-      const loggedIn = Boolean(getToken());
-      document.getElementById("loginCard").classList.toggle("hidden", loggedIn);
-      document.getElementById("dashCard").classList.toggle("hidden", !loggedIn);
-      document.getElementById("sessionBar").classList.toggle("hidden", !loggedIn);
-    }
-
     async function parseJsonSafe(res) {
       const text = await res.text();
       try {
@@ -153,10 +142,12 @@
         }
         const { data, raw, isJson } = await parseJsonSafe(res);
         if (!res.ok) {
+          setLoggedInUI(true);
           const detail = (isJson && data && (data.error || data.message)) || raw.slice(0, 300);
           out.textContent = `HTTP ${res.status} Error:\n${detail}`;
           return;
         }
+        setLoggedInUI(true);
         out.textContent = isJson ? JSON.stringify(data, null, 2) : raw;
       } catch (err) {
         out.textContent = `Failed to load dashboard: ${err.message}`;
@@ -171,51 +162,7 @@
       setLoggedInUI(false);
     }
 
-    // Check existing session on page load
     loadDashboard();
-   
-      } catch (err) {
-        msg.textContent = `Network error: ${err.message}`;
-      }
-    }
-
-    async function loadDashboard() {
-      const out = document.getElementById("dashOutput");
-      out.textContent = "Loading...";
-      try {
-        const res = await fetch("/api/dashboard", {
-          headers: { "Authorization": "Bearer " + getToken() }
-        });
-        if (res.status === 401) {
-          logout();
-          return;
-        }
-        const { data, raw, isJson } = await parseJsonSafe(res);
-        if (!res.ok) {
-          const detail = (isJson && data && (data.error || data.message)) || raw.slice(0, 300);
-          out.textContent = `HTTP ${res.status} Error:\n${detail}`;
-          return;
-        }
-        out.textContent = isJson ? JSON.stringify(data, null, 2) : raw;
-      } catch (err) {
-        out.textContent = `Failed to load dashboard: ${err.message}`;
-      }
-    }
-
-    async function logout() {
-      const token = getToken();
-      if (token) {
-        await fetch("/api/auth/logout", {
-          method: "POST",
-          headers: { "Authorization": "Bearer " + token }
-        }).catch(() => {});
-      }
-      localStorage.removeItem(TOKEN_KEY);
-      syncUI();
-    }
-
-    syncUI();
-    if (getToken()) loadDashboard();
   </script>
 </body>
 </html>
